@@ -1,4 +1,4 @@
-namespace core;
+namespace identity_audit_core;
 import std;
 
 fn chain_step(

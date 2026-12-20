@@ -1,6 +1,6 @@
 namespace identity_audit;
 import std;
-import .internal.core;
+import .internal.identity_audit_core;
 
 struct AuditLog {
     capacity:     i64 = 32,
@@ -47,7 +47,7 @@ fn log_decision(
         return AuditResult { ok: false, rc: 3, seq: log.entries, chain_hash: log.chain_hash };
     }
     let next_seq = log.entries + 1;
-    let next_hash = core::chain_step(log.chain_hash, next_seq, now_sec, actor, action, allowed);
+    let next_hash = identity_audit_core::chain_step(log.chain_hash, next_seq, now_sec, actor, action, allowed);
     log.entries = next_seq;
     log.last_sec = now_sec;
     log.chain_hash = next_hash;
