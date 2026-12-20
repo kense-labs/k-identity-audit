@@ -1,6 +1,6 @@
 # k-identity-audit
 
-K0500 · 权限审计记录 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0500 · 权限审计记录 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 防篡改哈希链权限审计日志：强制时间戳单调递增、非空主体与动作、维护 FNV-1a 滚动链哈希与容量上限。
 
@@ -11,7 +11,7 @@ K0500 · 权限审计记录 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import identity_audit;`：
 
 ```sh
-k add kense-labs/k-identity-audit --version "^0.1.0"
+k add kense-labs/k-identity-audit --version "^0.1.1"
 k lock
 k audit
 ```
