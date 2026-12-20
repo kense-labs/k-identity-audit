@@ -25,5 +25,12 @@ fn main() {
     let ra = identity_audit::log_decision(a, 50, "u", "op", true);
     let rb = identity_audit::log_decision(b, 50, "u", "op", true);
     assert(ra.chain_hash == rb.chain_hash);
+    // diagnostic coverage
+    assert(identity_audit::audit_diagnostic(0) == "ok");
+    assert(identity_audit::audit_diagnostic(1) == "missing_actor_or_action");
+    assert(identity_audit::audit_diagnostic(2) == "audit_timestamp_regression");
+    assert(identity_audit::audit_diagnostic(3) == "audit_log_capacity_full");
+    assert(identity_audit::audit_diagnostic(99) == "unknown_audit_error");
+    assert(identity_audit::audit_diagnostic(-1) == "unknown_audit_error");
     print("E2E OK");
 }
