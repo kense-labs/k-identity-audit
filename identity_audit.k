@@ -17,12 +17,12 @@ struct AuditResult {
     chain_hash: u64  = 0,
 }
 
-fn new_log(capacity: i64) -> AuditLog {
+inline fn new_log(capacity: i64) -> AuditLog {
     var cap = if capacity < 1 { 1 } else { capacity };
     return AuditLog { capacity: cap, .. };
 }
 
-fn audit_diagnostic(rc: i64) -> const u8[:] {
+inline fn audit_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "missing_actor_or_action"; }
     if rc == 2 { return "audit_timestamp_regression"; }
@@ -30,7 +30,7 @@ fn audit_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_audit_error";
 }
 
-fn log_decision(
+inline fn log_decision(
     log:     AuditLog&,
     now_sec: i64,
     actor:   const u8[:],

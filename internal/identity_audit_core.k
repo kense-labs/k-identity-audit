@@ -1,7 +1,7 @@
 namespace identity_audit_core;
 import std;
 
-fn chain_step(
+inline fn chain_step(
     prev:    u64,
     seq:     i64,
     ts:      i64,
